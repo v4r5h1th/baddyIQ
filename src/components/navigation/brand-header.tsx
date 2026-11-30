@@ -21,15 +21,16 @@ function MenuIcon({ size = 18, color = '#6E32CC' }: { size?: number; color?: str
   );
 }
 
-function ShuttlecockIcon({ size = 18, color = '#FFFFFF' }: { size?: number; color?: string }) {
+export function ShuttlecockIcon({ size = 18, color = '#FFFFFF' }: { size?: number; color?: string }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Path
-        d="M12 2C9 2 7 4.5 7 7.5C7 9.8 8.2 11.7 10 12.7L8.5 20H15.5L14 12.7C15.8 11.7 17 9.8 17 7.5C17 4.5 15 2 12 2Z"
-        fill={color}
-        opacity={0.95}
+        d="M4 4L8 17H16L20 4H4ZM8 17L9 20H15L16 17M8 5L10 15M12 5V15M16 5L14 15"
+        stroke={color}
+        strokeWidth={1.7}
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      <Path d="M9.5 20H14.5M9 17.5H15" stroke={color} strokeWidth={1.2} strokeLinecap="round" />
     </Svg>
   );
 }
@@ -37,9 +38,10 @@ function ShuttlecockIcon({ size = 18, color = '#FFFFFF' }: { size?: number; colo
 interface BrandHeaderProps {
   onMenuPress?: () => void;
   onProfilePress?: () => void;
+  minimal?: boolean;
 }
 
-export function BrandHeader({ onMenuPress, onProfilePress }: BrandHeaderProps) {
+export function BrandHeader({ onMenuPress, onProfilePress, minimal = false }: BrandHeaderProps) {
   const user = useAuthStore((s) => s.user);
   const userName = user?.name?.split(' ')[0] ?? 'Player';
   const theme = useAppTheme();
@@ -63,7 +65,7 @@ export function BrandHeader({ onMenuPress, onProfilePress }: BrandHeaderProps) {
       }}
     >
       {/* Left: Menu Icon Button */}
-      <TouchableOpacity
+      {!minimal ? <TouchableOpacity
         activeOpacity={0.7}
         onPress={onMenuPress}
         style={{
@@ -83,7 +85,7 @@ export function BrandHeader({ onMenuPress, onProfilePress }: BrandHeaderProps) {
         }}
       >
         <MenuIcon size={18} color={theme.primary} />
-      </TouchableOpacity>
+      </TouchableOpacity> : <View style={{ width: 38 }} />}
 
       {/* Center: BaddyIQ Logo & Wordmark */}
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -91,7 +93,7 @@ export function BrandHeader({ onMenuPress, onProfilePress }: BrandHeaderProps) {
           style={{
             width: 32,
             height: 32,
-            borderRadius: 16,
+            borderRadius: 10,
             backgroundColor: theme.primary,
             alignItems: 'center',
             justifyContent: 'center',
@@ -117,7 +119,7 @@ export function BrandHeader({ onMenuPress, onProfilePress }: BrandHeaderProps) {
       </View>
 
       {/* Right: Profile Avatar Button */}
-      <TouchableOpacity
+      {!minimal ? <TouchableOpacity
         activeOpacity={0.7}
         onPress={handleProfilePress}
         style={{
@@ -146,7 +148,7 @@ export function BrandHeader({ onMenuPress, onProfilePress }: BrandHeaderProps) {
             {userName[0]}
           </Text>
         )}
-      </TouchableOpacity>
+      </TouchableOpacity> : <View style={{ width: 38 }} />}
     </View>
   );
 }

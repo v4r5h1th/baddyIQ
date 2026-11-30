@@ -6,41 +6,41 @@ module.exports = {
     extend: {
       colors: {
         bg: {
-          DEFAULT: '#F5DDFD',      // Main background
-          card: '#F9EDFD',         // Surface / Card
-          surface2: '#F8E9FD',     // Secondary Surface
-          input: '#F8E9FD',
-          elevated: '#F8E9FD',
+          DEFAULT: '#090D0A',
+          card: '#111A13',
+          surface2: '#1A291E',
+          input: '#1A291E',
+          elevated: '#1A291E',
         },
         border: {
-          DEFAULT: '#EAD0F5',
-          light: '#F3E2FB',
+          DEFAULT: '#304537',
+          light: '#405A47',
         },
         primary: {
-          50:  '#FBF5FE',
-          100: '#F6EBFC',
-          200: '#EAD0F5',
-          300: '#D5A8ED',
-          400: '#8B52E3',
-          500: '#6E32CC',          // Primary Purple
-          600: '#5F28B5',
-          700: '#5621A8',
-          800: '#431985',
-          900: '#2F115E',
+          50:  '#EFF9F2',
+          100: '#D8F1DF',
+          200: '#B4E5C2',
+          300: '#8BD5A6',
+          400: '#50B675',
+          500: '#25864D',
+          600: '#1E7441',
+          700: '#195E36',
+          800: '#154A2B',
+          900: '#10391F',
         },
         accent: {
-          DEFAULT: '#FAC0F6',      // Accent Pink
-          light: '#FCE0FB',
-          dark: '#D46CC7',
+          DEFAULT: '#25864D',
+          light: '#8BD5A6',
+          dark: '#25864D',
         },
         warn: '#FFA726',
         danger: '#EF5350',
-        win: '#6E32CC',
-        loss: '#D46CC7',
+        win: '#50B675',
+        loss: '#EF5350',
         text: {
-          DEFAULT: '#0A0841',      // Primary Text
-          secondary: '#615092',    // Secondary Text
-          muted: '#8F7FB8',
+          DEFAULT: '#F2F7F2',
+          secondary: '#A9BCAD',
+          muted: '#829788',
         },
       },
       fontFamily: {

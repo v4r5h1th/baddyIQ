@@ -1,36 +1,24 @@
-// Exact color palette as requested by user
 export const palette = {
-  // Backgrounds & Surfaces
-  bg: '#F5DDFD',              // Main background
-  card: '#F9EDFD',            // Surface / Card
-  surfaceSecondary: '#F8E9FD',// Secondary Surface
-  input: '#F8E9FD',           // Input background
-  bgElevated: '#F8E9FD',
-
-  // Borders
-  border: '#EAD0F5',
-  borderLight: '#F3E2FB',
-
-  // Primary Purple
-  primary: '#6E32CC',         // Primary Purple
-  primaryLight: '#8B52E3',
-  primaryDark: '#5621A8',
-
-  // Accent Pink
-  accent: '#FAC0F6',          // Accent Pink
-  accentLight: '#FCE0FB',
-  accentDark: '#D46CC7',
-
-  // Status
+  bg: '#090D0A',
+  card: '#111A13',
+  surfaceSecondary: '#1A291E',
+  input: '#1A291E',
+  bgElevated: '#1A291E',
+  border: '#304537',
+  borderLight: '#405A47',
+  primary: '#25864D',
+  primaryLight: '#50B675',
+  primaryDark: '#195E36',
+  accent: '#8BD5A6',
+  accentLight: '#D8F1DF',
+  accentDark: '#25864D',
   warn: '#FFA726',
   danger: '#EF5350',
-  win: '#6E32CC',
-  loss: '#D46CC7',
-
-  // Typography
-  text: '#0A0841',            // Primary Text
-  textSecondary: '#615092',   // Secondary Text
-  textMuted: '#8F7FB8',
+  win: '#50B675',
+  loss: '#EF5350',
+  text: '#F2F7F2',
+  textSecondary: '#A9BCAD',
+  textMuted: '#829788',
 } as const;
 
 export const chartSeries = [
@@ -38,12 +26,12 @@ export const chartSeries = [
   palette.accentDark,
   palette.primaryLight,
   palette.accent,
-  '#A87FE8',
+  '#B4E5C2',
 ];
 
 export const performanceColors: Record<'attack' | 'defence' | 'movement' | 'recovery', string> = {
-  attack: '#6E32CC',
-  defence: '#D46CC7',
-  movement: '#8B52E3',
-  recovery: '#FAC0F6',
+  attack: '#25864D',
+  defence: '#55B578',
+  movement: '#D1F2DB',
+  recovery: '#BCF5A9',
 };

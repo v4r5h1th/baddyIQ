@@ -1,28 +1,51 @@
-import { Button } from '@/components/ui/button';
+import { useAppTheme } from '@/context/theme-context';
 import { getMatchById } from '@/data/mock/matches';
+import { useMatchesStore } from '@/store/matches.store';
+import { useTabNavigationStore } from '@/store/tab-navigation.store';
+import { Feather } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
-import { ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 
 export default function MatchCoachScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const match = getMatchById(id);
+  const theme = useAppTheme();
+  const match = useMatchesStore((state) => state.matches.find((item) => item.id === id)) ?? getMatchById(id);
   if (!match) return null;
 
+  const card = { backgroundColor: theme.card, borderColor: theme.border, borderWidth: 1, borderRadius: 24, padding: 16, gap: 8 };
+
   return (
-    <ScrollView contentContainerClassName="gap-5 px-5 pb-10 pt-2">
-      <View className="gap-3 rounded-3xl border border-border bg-bg-card p-5">
-        <Text className="text-base font-semibold text-text">AI Coach Report</Text>
-        <Text className="text-sm leading-6 text-text-secondary">{match.coachSummary}</Text>
+    <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 4, paddingBottom: 120, gap: 12 }}>
+      <View style={{ gap: 4, paddingVertical: 4 }}>
+        <Text style={{ color: theme.text, fontSize: 20, fontWeight: '800' }}>Your Coach Report</Text>
+        <Text style={{ color: theme.textSecondary, fontSize: 13 }}>Takeaways from this match</Text>
       </View>
-      <View className="gap-2 rounded-3xl border border-accent-dark/40 bg-accent-dark/10 p-4">
-        <Text className="text-xs font-semibold uppercase text-accent">Strength</Text>
-        <Text className="text-sm text-text">{match.biggestStrength}</Text>
+      <View style={card}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <Feather name="message-circle" size={18} color={theme.primary} />
+          <Text style={{ color: theme.text, fontSize: 14, fontWeight: '800' }}>AI Coach Report</Text>
+        </View>
+        <Text style={{ color: theme.textSecondary, fontSize: 13, lineHeight: 21 }}>{match.coachSummary}</Text>
       </View>
-      <View className="gap-2 rounded-3xl border border-danger/30 bg-danger/10 p-4">
-        <Text className="text-xs font-semibold uppercase text-danger">Focus Area</Text>
-        <Text className="text-sm text-text">{match.biggestWeakness}</Text>
+      <View style={card}>
+        <Text style={{ color: theme.primary, fontSize: 11, fontWeight: '800', letterSpacing: 0.6 }}>STRENGTH</Text>
+        <Text style={{ color: theme.text, fontSize: 14, lineHeight: 20 }}>{match.biggestStrength}</Text>
       </View>
-      <Button label="Chat with Coach About This Match" onPress={() => router.push('/(tabs)/coach')} fullWidth />
+      <View style={card}>
+        <Text style={{ color: '#EF5350', fontSize: 11, fontWeight: '800', letterSpacing: 0.6 }}>FOCUS AREA</Text>
+        <Text style={{ color: theme.text, fontSize: 14, lineHeight: 20 }}>{match.biggestWeakness}</Text>
+      </View>
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => {
+          useTabNavigationStore.getState().goToTab('index');
+          router.replace('/(tabs)/matches');
+        }}
+        style={{ backgroundColor: theme.primary, borderRadius: 16, padding: 14, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 }}
+      >
+        <Text style={{ color: '#FFFFFF', fontSize: 14, fontWeight: '800' }}>Back to dashboard</Text>
+        <Feather name="arrow-right" size={16} color="#FFFFFF" />
+      </Pressable>
     </ScrollView>
   );
 }

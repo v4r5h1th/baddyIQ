@@ -4,7 +4,7 @@ import { RecordFlowContainer } from '@/components/record/record-flow-container';
 
 export default function RecordStandaloneScreen() {
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#FFFAE8' }} edges={['top']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#090D0A' }} edges={['top']}>
       <RecordFlowContainer />
     </SafeAreaView>
   );

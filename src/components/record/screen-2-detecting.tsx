@@ -3,7 +3,7 @@ import { Animated, Easing, Pressable, ScrollView, Text, View } from 'react-nativ
 import Svg, { Circle, Path } from 'react-native-svg';
 import { useRecordFlowStore, type NearbyCourt } from '@/store/record-flow.store';
 
-function OrangeArcSpinner({ size = 36 }: { size?: number }) {
+function ArcSpinner({ size = 36 }: { size?: number }) {
   const spinAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -31,13 +31,13 @@ function OrangeArcSpinner({ size = 36 }: { size?: number }) {
           cx={20}
           cy={20}
           r={16}
-          stroke="#FFE4CC"
+          stroke="#304537"
           strokeWidth={3.5}
           fill="none"
         />
         <Path
           d="M20 4 A 16 16 0 0 1 36 20"
-          stroke="#FF914D"
+          stroke="#25864D"
           strokeWidth={3.5}
           strokeLinecap="round"
           fill="none"
@@ -47,7 +47,7 @@ function OrangeArcSpinner({ size = 36 }: { size?: number }) {
   );
 }
 
-function PinIcon({ color = '#000000', size = 18 }: { color?: string; size?: number }) {
+function PinIcon({ color = '#F2F7F2', size = 18 }: { color?: string; size?: number }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Path
@@ -80,7 +80,7 @@ export function Screen2Detecting() {
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: '#FFFAE8' }}
+      style={{ flex: 1, backgroundColor: '#090D0A' }}
       contentContainerStyle={{
         flexGrow: 1,
         paddingHorizontal: 24,
@@ -91,14 +91,14 @@ export function Screen2Detecting() {
     >
       {/* Top spinner and title */}
       <View style={{ alignItems: 'center', gap: 16, marginBottom: 36 }}>
-        <OrangeArcSpinner size={42} />
+        <ArcSpinner size={42} />
 
         <View style={{ alignItems: 'center', gap: 6 }}>
           <Text
             style={{
               fontSize: 22,
               fontWeight: '800',
-              color: '#000000',
+              color: '#F2F7F2',
               letterSpacing: -0.4,
               textAlign: 'center',
             }}
@@ -108,7 +108,7 @@ export function Screen2Detecting() {
           <Text
             style={{
               fontSize: 13,
-              color: '#666666',
+              color: '#A9BCAD',
               textAlign: 'center',
               fontWeight: '500',
             }}
@@ -127,12 +127,12 @@ export function Screen2Detecting() {
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'space-between',
-            backgroundColor: '#F3EFE0',
+            backgroundColor: '#111A13',
             borderRadius: 16,
             paddingVertical: 16,
             paddingHorizontal: 16,
             borderWidth: 1,
-            borderColor: '#E8E1CC',
+            borderColor: '#304537',
             opacity: pressed ? 0.8 : 1,
             shadowColor: '#000',
             shadowOffset: { width: 0, height: 1 },
@@ -142,12 +142,12 @@ export function Screen2Detecting() {
           })}
         >
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-            <PinIcon color="#000000" size={18} />
-            <Text style={{ fontSize: 14, fontWeight: '700', color: '#000000' }}>
+            <PinIcon color="#F2F7F2" size={18} />
+            <Text style={{ fontSize: 14, fontWeight: '700', color: '#F2F7F2' }}>
               {nearbyCourts[0].name}
             </Text>
           </View>
-          <Text style={{ fontSize: 12, color: '#777777', fontWeight: '500' }}>
+          <Text style={{ fontSize: 12, color: '#A9BCAD', fontWeight: '500' }}>
             {nearbyCourts[0].distance}
           </Text>
         </Pressable>
@@ -160,22 +160,22 @@ export function Screen2Detecting() {
               flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'space-between',
-              backgroundColor: '#F3EFE0',
+              backgroundColor: '#111A13',
               borderRadius: 16,
               paddingVertical: 16,
               paddingHorizontal: 16,
               borderWidth: 1,
-              borderColor: '#E8E1CC',
+              borderColor: '#304537',
               opacity: pressed ? 0.8 : 1,
             })}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-              <PinIcon color="#000000" size={18} />
-              <Text style={{ fontSize: 14, fontWeight: '700', color: '#000000' }}>
+              <PinIcon color="#F2F7F2" size={18} />
+              <Text style={{ fontSize: 14, fontWeight: '700', color: '#F2F7F2' }}>
                 {nearbyCourts[1].name}
               </Text>
             </View>
-            <Text style={{ fontSize: 12, color: '#777777', fontWeight: '500' }}>
+            <Text style={{ fontSize: 12, color: '#A9BCAD', fontWeight: '500' }}>
               {nearbyCourts[1].distance}
             </Text>
           </Pressable>
@@ -184,23 +184,23 @@ export function Screen2Detecting() {
             style={{
               flexDirection: 'row',
               alignItems: 'center',
-              backgroundColor: '#F3EFE0',
+              backgroundColor: '#111A13',
               borderRadius: 16,
               paddingVertical: 16,
               paddingHorizontal: 16,
               borderWidth: 1,
-              borderColor: '#E8E1CC',
+              borderColor: '#304537',
               opacity: 0.7,
               gap: 12,
             }}
           >
-            <PinIcon color="#888888" size={18} />
+            <PinIcon color="#829788" size={18} />
             <View
               style={{
                 width: 140,
                 height: 14,
                 borderRadius: 7,
-                backgroundColor: '#E2DBD0',
+                backgroundColor: '#304537',
               }}
             />
           </View>
@@ -211,23 +211,23 @@ export function Screen2Detecting() {
           style={{
             flexDirection: 'row',
             alignItems: 'center',
-            backgroundColor: '#F3EFE0',
+            backgroundColor: '#111A13',
             borderRadius: 16,
             paddingVertical: 16,
             paddingHorizontal: 16,
             borderWidth: 1,
-            borderColor: '#E8E1CC',
+            borderColor: '#304537',
             opacity: 0.5,
             gap: 12,
           }}
         >
-          <PinIcon color="#999999" size={18} />
+          <PinIcon color="#829788" size={18} />
           <View
             style={{
               width: 180,
               height: 14,
               borderRadius: 7,
-              backgroundColor: '#E2DBD0',
+              backgroundColor: '#304537',
             }}
           />
         </View>

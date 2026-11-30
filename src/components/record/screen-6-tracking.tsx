@@ -31,8 +31,8 @@ export function TrackingCourtDiagram() {
         <Line x1={200} y1={90} x2={255} y2={90} stroke="#FFFFFF" strokeWidth={1.2} opacity={0.7} />
 
         {/* Player Tracking Dot (Player side) */}
-        <Circle cx={85} cy={95} r={16} fill="rgba(255, 145, 77, 0.3)" />
-        <Circle cx={85} cy={95} r={8} fill="#FF914D" />
+        <Circle cx={85} cy={95} r={16} fill="rgba(37, 134, 77, 0.3)" />
+        <Circle cx={85} cy={95} r={8} fill="#25864D" />
 
         {/* Opponent Tracking Dot (Opponent side) */}
         <Circle cx={195} cy={95} r={14} fill="rgba(255, 255, 255, 0.2)" />
@@ -64,7 +64,7 @@ export function Screen6Tracking() {
     <View
       style={{
         flex: 1,
-        backgroundColor: '#FFFAE8',
+        backgroundColor: '#090D0A',
         justifyContent: 'space-between',
         paddingHorizontal: 24,
         paddingTop: 16,
@@ -86,7 +86,7 @@ export function Screen6Tracking() {
             opacity: pressed ? 0.6 : 1,
           })}
         >
-          <Feather name="chevron-left" size={24} color="#000000" />
+          <Feather name="chevron-left" size={24} color="#F2F7F2" />
         </Pressable>
 
         {/* Title and subtitle */}
@@ -95,7 +95,7 @@ export function Screen6Tracking() {
             style={{
               fontSize: 22,
               fontWeight: '800',
-              color: '#000000',
+              color: '#F2F7F2',
               letterSpacing: -0.4,
               textAlign: 'center',
             }}
@@ -105,7 +105,7 @@ export function Screen6Tracking() {
           <Text
             style={{
               fontSize: 13,
-              color: '#666666',
+              color: '#A9BCAD',
               fontWeight: '500',
               textAlign: 'center',
             }}
@@ -135,7 +135,7 @@ export function Screen6Tracking() {
             >
               <Feather name="check" size={13} color="#FFFFFF" />
             </View>
-            <Text style={{ fontSize: 14, fontWeight: '600', color: '#000000' }}>
+            <Text style={{ fontSize: 14, fontWeight: '600', color: '#F2F7F2' }}>
               Detecting court lines
             </Text>
           </View>
@@ -148,7 +148,7 @@ export function Screen6Tracking() {
                   width: 20,
                   height: 20,
                   borderRadius: 10,
-                  backgroundColor: stage === 3 ? '#34C759' : '#FF914D',
+                  backgroundColor: stage === 3 ? '#34C759' : '#25864D',
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
@@ -173,7 +173,7 @@ export function Screen6Tracking() {
                   height: 20,
                   borderRadius: 10,
                   borderWidth: 1.8,
-                  borderColor: '#C2B8A3',
+                  borderColor: '#506A57',
                 }}
               />
             )}
@@ -181,7 +181,7 @@ export function Screen6Tracking() {
               style={{
                 fontSize: 14,
                 fontWeight: '600',
-                color: stage >= 2 ? '#000000' : '#888888',
+                color: stage >= 2 ? '#F2F7F2' : '#829788',
               }}
             >
               Tracking player
@@ -210,7 +210,7 @@ export function Screen6Tracking() {
                   height: 20,
                   borderRadius: 10,
                   borderWidth: 1.8,
-                  borderColor: '#C2B8A3',
+                  borderColor: '#506A57',
                 }}
               />
             )}
@@ -218,7 +218,7 @@ export function Screen6Tracking() {
               style={{
                 fontSize: 14,
                 fontWeight: '600',
-                color: stage >= 3 ? '#000000' : '#888888',
+                color: stage >= 3 ? '#F2F7F2' : '#829788',
               }}
             >
               Finalizing setup

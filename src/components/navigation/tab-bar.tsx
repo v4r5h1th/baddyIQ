@@ -1,29 +1,17 @@
 import type { BottomTabBarProps } from 'expo-router/tabs';
-import { Pressable, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Path, Circle, Line } from 'react-native-svg';
-import { router } from 'expo-router';
 import { TAB_ROUTES, TabName, useTabNavigationStore } from '@/store/tab-navigation.store';
 import { useAppTheme } from '@/context/theme-context';
 import { useRecordFlowStore } from '@/store/record-flow.store';
+import { ShuttlecockIcon } from '@/components/navigation/brand-header';
 
 // ─── 1st Tab: Coach (Shuttlecock) ─────────────────────────────────────────────
 function CoachIcon({ active, primary, secondary }: { active: boolean; primary: string; secondary: string }) {
   const color = active ? primary : secondary;
-  return (
-    <Svg width={22} height={22} viewBox="0 0 24 24" fill="none">
-      <Path
-        d="M12 2C9 2 7 4.5 7 7.5C7 9.8 8.2 11.7 10 12.7L8.5 20H15.5L14 12.7C15.8 11.7 17 9.8 17 7.5C17 4.5 15 2 12 2Z"
-        fill={active ? color : 'none'}
-        stroke={color}
-        strokeWidth={1.8}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <Path d="M9.5 20H14.5M9 17.5H15" stroke={active ? '#FFFFFF' : color} strokeWidth={1.2} strokeLinecap="round" />
-    </Svg>
-  );
+  return <ShuttlecockIcon size={22} color={color} />;
 }
 
 // ─── 2nd Tab: Matches (Trophy / Leaderboard Icon switched with 3rd tab) ───────
@@ -166,7 +154,7 @@ export function TabBar(props: CustomTabBarProps) {
         {routes.map((route, i) => {
           const focused = currentIndex === i;
           const Icon = tabIconComponents[route.name] ?? CoachIcon;
-          const isCenter = route.name === 'record' || i === 2;
+          const isCenter = route.name === 'record';
 
           const handlePress = () => {
             if (route.name === 'record') {
@@ -190,58 +178,48 @@ export function TabBar(props: CustomTabBarProps) {
               onPress={handlePress}
               style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}
             >
-              {isCenter ? (
-                // Center elevated button with video camera icon & primary gradient
-                <View
-                  style={{
-                    width: 52,
-                    height: 52,
-                    borderRadius: 26,
-                    overflow: 'hidden',
-                    marginTop: -16,
-                    shadowColor: theme.primary,
-                    shadowOffset: { width: 0, height: 4 },
-                    shadowOpacity: 0.38,
-                    shadowRadius: 10,
-                    elevation: 8,
-                  }}
-                >
-                  <LinearGradient
-                    colors={[theme.accentDark || theme.primary, theme.primary] as [string, string]}
-                    style={{ flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 26 }}
+              <View style={{ height: 44, alignItems: 'center', justifyContent: 'center' }}>
+                {isCenter ? (
+                  <View
+                    style={{
+                      width: 42,
+                      height: 42,
+                      borderRadius: 21,
+                      overflow: 'hidden',
+                      shadowColor: theme.primary,
+                      shadowOffset: { width: 0, height: 4 },
+                      shadowOpacity: 0.38,
+                      shadowRadius: 10,
+                      elevation: 8,
+                    }}
+                  >
+                    <LinearGradient
+                      colors={[theme.accentDark, theme.primary]}
+                      style={{ flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 21 }}
+                    >
+                      <Icon active={focused} primary={theme.primary} secondary={theme.textSecondary} />
+                    </LinearGradient>
+                  </View>
+                ) : (
+                  <View
+                    style={{
+                      backgroundColor: focused ? theme.card : 'transparent',
+                      borderRadius: 22,
+                      paddingHorizontal: 12,
+                      paddingVertical: 7,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      borderWidth: focused ? 1 : 0,
+                      borderColor: theme.border,
+                    }}
                   >
                     <Icon active={focused} primary={theme.primary} secondary={theme.textSecondary} />
-                  </LinearGradient>
-                </View>
-              ) : focused ? (
-                // Active tab: soft accent highlight
-                <View
-                  style={{
-                    backgroundColor: theme.card,
-                    borderRadius: 22,
-                    paddingHorizontal: 12,
-                    paddingVertical: 7,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    borderWidth: 1,
-                    borderColor: theme.border,
-                  }}
-                >
-                  <Icon active={focused} primary={theme.primary} secondary={theme.textSecondary} />
-                </View>
-              ) : (
-                // Inactive tab
-                <View
-                  style={{
-                    paddingHorizontal: 12,
-                    paddingVertical: 7,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <Icon active={focused} primary={theme.primary} secondary={theme.textSecondary} />
-                </View>
-              )}
+                  </View>
+                )}
+              </View>
+              <Text style={{ fontSize: 10, fontWeight: '700', marginTop: 2, color: focused ? theme.primary : theme.textSecondary }}>
+                {route.name === 'leaderboard' ? 'Ranks' : route.label}
+              </Text>
             </Pressable>
           );
         })}

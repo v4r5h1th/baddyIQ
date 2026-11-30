@@ -65,6 +65,7 @@ export default function LeaderboardScreen() {
       </View>
       <FlatList
         data={entries}
+        showsVerticalScrollIndicator={false}
         keyExtractor={(e) => e.userId}
         contentContainerStyle={{ gap: 8, paddingHorizontal: 20, paddingBottom: 100, paddingTop: 16 }}
         renderItem={({ item }) => (

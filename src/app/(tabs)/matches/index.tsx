@@ -32,7 +32,8 @@ export default function MatchesScreen() {
   } = useMatchesStore();
 
   useEffect(() => {
-    fetchMatches();
+    const { hasLoaded, isLoading } = useMatchesStore.getState();
+    if (!hasLoaded && !isLoading) fetchMatches();
   }, []);
 
   const filtered = matches.filter((m) => {
@@ -50,7 +51,7 @@ export default function MatchesScreen() {
       {/* ─────────────────────────────────────────────────────────────
           TOP BRAND HEADER (Consistent with Tab 1)
       ───────────────────────────────────────────────────────────── */}
-      <BrandHeader />
+      <BrandHeader minimal />
 
       {/* ─────────────────────────────────────────────────────────────
           MAIN CONTENT CONTAINER (Consistent with Tab 1 Styling)
@@ -58,25 +59,19 @@ export default function MatchesScreen() {
       <View
         style={{
           flex: 1,
-          marginHorizontal: 12,
-          marginBottom: 8,
-          borderRadius: 30,
-          borderWidth: 1.8,
-          borderColor: theme.border,
-          backgroundColor: theme.surfaceSecondary,
+          marginHorizontal: 16,
           overflow: 'hidden',
-          paddingTop: 16,
+          paddingTop: 24,
         }}
       >
         {/* Center-aligned Section Header */}
-        <View style={{ alignItems: 'center', width: '100%', paddingHorizontal: 16, marginBottom: 12 }}>
+        <View style={{ alignItems: 'flex-start', width: '100%', marginBottom: 18 }}>
           <Text
             style={{
               fontSize: 26,
               fontWeight: '900',
               color: theme.text,
               letterSpacing: -0.8,
-              textAlign: 'center',
             }}
           >
             Match History
@@ -87,15 +82,14 @@ export default function MatchesScreen() {
               color: theme.textSecondary,
               marginTop: 2,
               fontWeight: '600',
-              textAlign: 'center',
             }}
           >
-            Recent Games & Match Analysis
+            Your games, all in one place
           </Text>
         </View>
 
         {/* Search & Filter Controls */}
-        <View style={{ gap: 10, paddingHorizontal: 14, marginBottom: 12 }}>
+        <View style={{ gap: 10, marginBottom: 12 }}>
           <SearchBar
             value={searchQuery}
             onChangeText={setSearchQuery}
@@ -111,7 +105,6 @@ export default function MatchesScreen() {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{
             gap: 12,
-            paddingHorizontal: 14,
             paddingBottom: 90,
             paddingTop: 4,
           }}

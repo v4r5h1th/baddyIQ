@@ -1,51 +1,24 @@
-/**
- * Coach Tab — BaddyIQ (Tab 1 / Default Landing)
- *
- * Minimal, Bold & Sleek Viewport-Snapped Experience:
- *   - Center-aligned Section Headlines: Previous Match, AI Coach, Performance, Summary
- *   - Compact & sleek floating navigation rail (1 2 3 4) on the right edge
- *   - Bold, Large Typography for one-liners & key metrics
- *   - Dynamic theme support across all palettes (Purple, Forest Green, Sunset Orange)
- *
- * Sections:
- *   1. Previous Match:
- *      - Top: Interactive Performance Dynamics Line Graph
- *      - Bottom: 4 Players with MVP Crown + Match Scores + Key Stats
- *   2. AI Coach:
- *      - Big bold quote takeaway + Strength & Focus cards
- *   3. Performance:
- *      - Big Progress Ring + High-level metrics + Shot bars
- *      - Court Control and Speed/Tempo stacked vertically
- *   4. Summary:
- *      - Bold impact statements + Key takeaways
- */
-import { BrandHeader, BRAND_HEADER_HEIGHT } from '@/components/navigation/brand-header';
+import { BrandHeader } from '@/components/navigation/brand-header';
+import { SegmentedControl } from '@/components/ui/segmented-control';
+import { router } from 'expo-router';
 import { useAuthStore } from '@/store/auth.store';
 import { useMatchesStore } from '@/store/matches.store';
-import { formatDate } from '@/utils/format';
+import { formatClock, formatDate } from '@/utils/format';
 import { useAppTheme } from '@/context/theme-context';
 import type { ThemePalette } from '@/store/theme-palette.store';
+import type { Bookmark } from '@/types';
+import { Feather } from '@expo/vector-icons';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Animated,
-  Dimensions,
   Image,
-  NativeScrollEvent,
-  NativeSyntheticEvent,
   ScrollView,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
-import Svg, { Circle, Line, Path, Polyline, Rect } from 'react-native-svg';
+import Svg, { Circle, Defs, Line, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 import { SafeAreaView } from 'react-native-safe-area-context';
-
-const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
-
-// ─── Header & Viewport Constants ─────────────────────────────────────────────
-const HEADER_HEIGHT = BRAND_HEADER_HEIGHT;
-const BOTTOM_NAV_PADDING = 80;
-const SECTION_HEIGHT = Math.max(560, SCREEN_HEIGHT - HEADER_HEIGHT - BOTTOM_NAV_PADDING);
 
 // ─── Crown Icon ───────────────────────────────────────────────────────────────
 function CrownIcon({ size = 14, color = '#FFB300' }: { size?: number; color?: string }) {
@@ -168,73 +141,6 @@ function AnimatedGlassCard({
   );
 }
 
-// ─── Compact Navigation Indicator Rail (1 2 3 4) ─────────────────────────────
-function CompactNavigationRail({
-  activeSection,
-  total,
-  onSelect,
-}: {
-  activeSection: number;
-  total: number;
-  onSelect: (index: number) => void;
-  [key: string]: any;
-}) {
-  const theme = useAppTheme();
-  return (
-    <View
-      style={{
-        position: 'absolute',
-        right: 6,
-        top: '36%',
-        backgroundColor: theme.card,
-        borderRadius: 14,
-        paddingVertical: 6,
-        paddingHorizontal: 3,
-        borderWidth: 1,
-        borderColor: theme.border,
-        gap: 6,
-        alignItems: 'center',
-        zIndex: 20,
-        shadowColor: theme.primary,
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.08,
-        shadowRadius: 6,
-        elevation: 2,
-      }}
-    >
-      {Array.from({ length: total }).map((_, i) => {
-        const index = i + 1;
-        const isActive = index === activeSection;
-        return (
-          <TouchableOpacity
-            key={i}
-            activeOpacity={0.7}
-            onPress={() => onSelect(index)}
-            style={{
-              width: 20,
-              height: 20,
-              borderRadius: 10,
-              backgroundColor: isActive ? theme.primary : 'transparent',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            <Text
-              style={{
-                fontSize: 9.5,
-                fontWeight: isActive ? '900' : '700',
-                color: isActive ? '#FFFFFF' : theme.textMuted,
-              }}
-            >
-              {index}
-            </Text>
-          </TouchableOpacity>
-        );
-      })}
-    </View>
-  );
-}
-
 // ─── Player Avatar with MVP Crown ────────────────────────────────────────────
 function PlayerAvatar({
   uri,
@@ -345,13 +251,20 @@ function InteractiveMatchLineGraph({
   data,
   width,
   height,
+  bookmarks,
+  durationSeconds,
+  onMomentPress,
 }: {
   data: { time: number; score: number }[];
   width: number;
   height: number;
+  bookmarks: Bookmark[];
+  durationSeconds: number;
+  onMomentPress: (bookmark: Bookmark) => void;
 }) {
   const theme = useAppTheme();
   const [selectedIdx, setSelectedIdx] = useState<number>(data.length - 1);
+  const gradientId = `momentum-${React.useId().replace(/:/g, '')}`;
 
   if (!data || data.length < 2) return null;
 
@@ -372,8 +285,36 @@ function InteractiveMatchLineGraph({
     return { x, y, ...d, i };
   });
 
-  const polylinePoints = pts.map((p) => `${p.x},${p.y}`).join(' ');
+  const linePath = pts.slice(1).reduce((path, point, index) => {
+    const previous = pts[index];
+    const midpoint = (previous.x + point.x) / 2;
+    return `${path} C ${midpoint},${previous.y} ${midpoint},${point.y} ${point.x},${point.y}`;
+  }, `M ${pts[0].x},${pts[0].y}`);
+  const areaPath = `${linePath} L ${pts[pts.length - 1].x},${padTop + gH} L ${pts[0].x},${padTop + gH} Z`;
   const selectedPoint = pts[selectedIdx] ?? pts[pts.length - 1];
+  const moments = durationSeconds > 0
+    ? bookmarks.filter((bookmark) => bookmark.timestampSeconds >= 0 && bookmark.timestampSeconds <= durationSeconds).map((bookmark) => {
+        const position = (bookmark.timestampSeconds / durationSeconds) * (pts.length - 1);
+        const index = Math.min(Math.floor(position), pts.length - 2);
+        const fraction = position - index;
+        let low = 0;
+        let high = 1;
+        // Invert the curve's x coordinate so the marker follows the drawn cubic.
+        for (let i = 0; i < 12; i++) {
+          const t = (low + high) / 2;
+          const x = 1.5 * t - 1.5 * t * t + t * t * t;
+          if (x < fraction) low = t;
+          else high = t;
+        }
+        const t = (low + high) / 2;
+        const eased = 3 * t * t - 2 * t * t * t;
+        return {
+          bookmark,
+          x: pts[index].x + fraction * (pts[index + 1].x - pts[index].x),
+          y: pts[index].y + eased * (pts[index + 1].y - pts[index].y),
+        };
+      })
+    : [];
 
   const yLabels = [maxScore, Math.round((maxScore + minScore) / 2), minScore];
 
@@ -407,7 +348,14 @@ function InteractiveMatchLineGraph({
         </View>
       </View>
 
+      <View style={{ width, height, position: 'relative' }}>
       <Svg width={width} height={height}>
+        <Defs>
+          <LinearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor={theme.primary} stopOpacity={0.55} />
+            <Stop offset="1" stopColor={theme.primary} stopOpacity={0.03} />
+          </LinearGradient>
+        </Defs>
         {/* Horizontal grid lines */}
         {yLabels.map((label, i) => {
           const yVal = padTop + (1 - (label - minScore) / scoreRange) * gH;
@@ -426,16 +374,19 @@ function InteractiveMatchLineGraph({
         })}
 
         {/* Shaded Area fill */}
-        <Polyline
-          points={`${padLeft},${padTop + gH} ${polylinePoints} ${pts[pts.length - 1].x},${padTop + gH}`}
-          fill={theme.accent}
-          opacity={0.35}
-          stroke="none"
-        />
+        <Path d={areaPath} fill={`url(#${gradientId})`} />
 
         {/* Line */}
-        <Polyline
-          points={polylinePoints}
+        <Path
+          d={linePath}
+          fill="none"
+          stroke={theme.primary}
+          strokeWidth={7}
+          opacity={0.16}
+          strokeLinecap="round"
+        />
+        <Path
+          d={linePath}
           fill="none"
           stroke={theme.primary}
           strokeWidth={2.6}
@@ -477,9 +428,9 @@ function InteractiveMatchLineGraph({
         style={{
           position: 'absolute',
           left: padLeft - 8,
-          top: 22,
+          top: 0,
           width: gW + 16,
-          height: gH + 12,
+          height,
           flexDirection: 'row',
         }}
       >
@@ -491,6 +442,18 @@ function InteractiveMatchLineGraph({
             style={{ flex: 1, height: '100%' }}
           />
         ))}
+      </View>
+      {moments.map(({ bookmark, x, y }) => (
+        <TouchableOpacity
+          key={bookmark.id}
+          accessibilityRole="button"
+          accessibilityLabel={`View ${bookmark.label} at ${formatClock(bookmark.timestampSeconds)}`}
+          onPress={() => onMomentPress(bookmark)}
+          style={{ position: 'absolute', left: x - 16, top: y - 16, width: 32, height: 32, alignItems: 'center', justifyContent: 'center' }}
+        >
+          <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: theme.primary, borderColor: '#FFFFFF', borderWidth: 2 }} />
+        </TouchableOpacity>
+      ))}
       </View>
 
       {/* X-axis time marks */}
@@ -750,16 +713,19 @@ function SpeedTempoInfographic({
 export default function CoachScreen() {
   const user = useAuthStore((s) => s.user);
   const { matches, fetchMatches } = useMatchesStore();
-  const scrollRef = useRef<ScrollView>(null);
   const [activeSection, setActiveSection] = useState<number>(1);
+  const [contentWidth, setContentWidth] = useState(0);
+  const [contentHeight, setContentHeight] = useState(0);
   const theme = useAppTheme();
 
   useEffect(() => {
-    fetchMatches();
+    const { hasLoaded, isLoading } = useMatchesStore.getState();
+    if (!hasLoaded && !isLoading) fetchMatches();
   }, []);
 
   const userName = user?.name?.split(' ')[0] ?? 'Player';
   const latestMatch = matches[0];
+  const bestMoment = latestMatch?.bookmarks.find((bookmark) => bookmark.type === 'best-rally');
 
   const shotData = latestMatch?.shotDistribution ?? [];
   const find = (shotName: string) =>
@@ -822,30 +788,15 @@ export default function CoachScreen() {
   );
 
   // Available chart width accounting for container borders and rail padding
-  const chartW = SCREEN_WIDTH - 24 - 28 - 26;
-
-  // Handle scroll section detection
-  function handleScroll(e: NativeSyntheticEvent<NativeScrollEvent>) {
-    const y = e.nativeEvent.contentOffset.y;
-    const section = Math.min(4, Math.max(1, Math.round(y / SECTION_HEIGHT) + 1));
-    setActiveSection(section);
-  }
-
-  // Scroll to section when tapping 1, 2, 3, 4
-  function scrollToSection(index: number) {
-    scrollRef.current?.scrollTo({
-      y: (index - 1) * SECTION_HEIGHT,
-      animated: true,
-    });
-    setActiveSection(index);
-  }
+  const chartW = Math.max(0, contentWidth - 30);
+  const previewHeight = Math.max(72, Math.min(150, contentWidth / 2.8, contentHeight - 640));
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }} edges={['top']}>
       {/* ─────────────────────────────────────────────────────────────
           TOP BRAND HEADER (BaddyIQ + Shuttlecock + Menu + Profile)
       ───────────────────────────────────────────────────────────── */}
-      <BrandHeader />
+      <BrandHeader minimal />
 
       {/* ─────────────────────────────────────────────────────────────
           MAIN CONTENT CONTAINER (Clean, Bounded & Viewport Snapped)
@@ -853,27 +804,27 @@ export default function CoachScreen() {
       <View
         style={{
           flex: 1,
-          marginHorizontal: 12,
-          marginBottom: 8,
-          borderRadius: 30,
-          borderWidth: 1.8,
-          borderColor: theme.border,
-          backgroundColor: theme.surfaceSecondary,
+          marginHorizontal: 16,
           overflow: 'hidden',
           position: 'relative',
         }}
       >
+        <SegmentedControl
+          options={[
+            { value: '1', label: 'Match' },
+            { value: '2', label: 'Coach' },
+            { value: '3', label: 'Progress' },
+            { value: '4', label: 'Summary' },
+          ]}
+          value={String(activeSection)}
+          onChange={(value) => setActiveSection(Number(value))}
+        />
         <ScrollView
-          ref={scrollRef}
-          onScroll={handleScroll}
-          scrollEventThrottle={16}
-          pagingEnabled={false}
-          decelerationRate="fast"
-          snapToInterval={SECTION_HEIGHT}
-          snapToAlignment="start"
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={{
-            paddingBottom: 20,
+          contentContainerStyle={{ paddingBottom: 110 }}
+          onLayout={(event) => {
+            setContentWidth(event.nativeEvent.layout.width);
+            setContentHeight(event.nativeEvent.layout.height);
           }}
         >
           {/* ═══════════════════════════════════════════════════════════
@@ -881,12 +832,10 @@ export default function CoachScreen() {
           ═══════════════════════════════════════════════════════════ */}
           <View
             style={{
-              height: SECTION_HEIGHT,
-              paddingLeft: 12,
-              paddingRight: 26, // Space for navigation rail on right
-              paddingTop: 16,
+              display: activeSection === 1 ? 'flex' : 'none',
+              paddingTop: 10,
               paddingBottom: 16,
-              justifyContent: 'space-between',
+              gap: 8,
             }}
           >
             {/* Center-aligned Header */}
@@ -915,13 +864,61 @@ export default function CoachScreen() {
               </Text>
             </View>
 
-            {/* 1.1 Line Graph FIRST (Expanded size to fill space) */}
-            <AnimatedGlassCard delay={40}>
-              <InteractiveMatchLineGraph data={rallyData} width={chartW} height={165} />
+            <AnimatedGlassCard delay={20} style={{ padding: 0, overflow: 'hidden' }}>
+              <Text style={{ color: theme.textSecondary, fontWeight: '800', fontSize: 10, letterSpacing: 0.8, paddingHorizontal: 14, paddingVertical: 6 }}>YOUR BEST MOMENT</Text>
+              {bestMoment && (
+                <View style={{ width: '100%', height: previewHeight, backgroundColor: '#124B89' }}>
+                  <Image
+                    source={require('../../../assets/images/badminton-overhead-preview.png')}
+                    style={{ width: '100%', height: '100%' }}
+                    resizeMode="contain"
+                    accessibilityLabel="Illustrative overhead badminton court preview"
+                  />
+                </View>
+              )}
+              <View style={{ paddingHorizontal: 14, paddingVertical: 8, gap: 2 }}>
+                <Text style={{ color: theme.text, fontSize: 14, fontWeight: '800' }}>
+                  {bestMoment?.label ?? 'No best moment yet'}
+                </Text>
+                <Text style={{ color: theme.textSecondary, fontSize: 11 }}>
+                  {bestMoment ? `${formatClock(bestMoment.timestampSeconds)} · Preview image, clip coming soon` : 'Your highlights will appear here'}
+                </Text>
+              </View>
+              <TouchableOpacity
+                onPress={() => latestMatch && router.push(`/matches/${latestMatch.id}/timeline`)}
+                disabled={!latestMatch}
+                accessibilityRole="button"
+                accessibilityLabel="View all key moments"
+                style={{ backgroundColor: theme.surfaceSecondary, paddingHorizontal: 14, paddingVertical: 10, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}
+              >
+                <Text style={{ color: theme.text, fontSize: 13, fontWeight: '800' }}>View all key moments</Text>
+                <Feather name="arrow-right" size={16} color={theme.text} />
+              </TouchableOpacity>
+            </AnimatedGlassCard>
+
+            <AnimatedGlassCard delay={40} style={{ padding: 12 }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                <Text style={{ fontSize: 9, color: theme.textSecondary, fontWeight: '800', letterSpacing: 1 }}>MATCH MOMENTUM</Text>
+                {!!latestMatch?.bookmarks.length && <Text style={{ fontSize: 9, color: theme.textSecondary }}>Tap a ring for a moment</Text>}
+              </View>
+              {chartW > 0 && (
+                <InteractiveMatchLineGraph
+                  data={rallyData}
+                  width={chartW + 6}
+                  height={88}
+                  bookmarks={latestMatch?.bookmarks ?? []}
+                  durationSeconds={latestMatch?.durationSeconds ?? 0}
+                  onMomentPress={(bookmark) => {
+                    if (latestMatch) {
+                      router.push({ pathname: '/matches/[id]/timeline', params: { id: latestMatch.id, momentId: bookmark.id } });
+                    }
+                  }}
+                />
+              )}
             </AnimatedGlassCard>
 
             {/* 1.2 Players + MVP Crown + Score */}
-            <AnimatedGlassCard delay={100}>
+            <AnimatedGlassCard delay={100} style={{ padding: 12 }}>
               {/* Players Row */}
               <View
                 style={{
@@ -1039,12 +1036,10 @@ export default function CoachScreen() {
           ═══════════════════════════════════════════════════════════ */}
           <View
             style={{
-              height: SECTION_HEIGHT,
-              paddingLeft: 12,
-              paddingRight: 26,
-              paddingTop: 16,
+              display: activeSection === 2 ? 'flex' : 'none',
+              paddingTop: 24,
               paddingBottom: 16,
-              justifyContent: 'space-between',
+              gap: 16,
             }}
           >
             {/* Center-aligned Header */}
@@ -1145,12 +1140,10 @@ export default function CoachScreen() {
           ═══════════════════════════════════════════════════════════ */}
           <View
             style={{
-              height: SECTION_HEIGHT,
-              paddingLeft: 12,
-              paddingRight: 26,
-              paddingTop: 16,
+              display: activeSection === 3 ? 'flex' : 'none',
+              paddingTop: 24,
               paddingBottom: 16,
-              justifyContent: 'space-between',
+              gap: 14,
             }}
           >
             {/* Center-aligned Header */}
@@ -1264,12 +1257,10 @@ export default function CoachScreen() {
           ═══════════════════════════════════════════════════════════ */}
           <View
             style={{
-              height: SECTION_HEIGHT,
-              paddingLeft: 12,
-              paddingRight: 26,
-              paddingTop: 16,
+              display: activeSection === 4 ? 'flex' : 'none',
+              paddingTop: 24,
               paddingBottom: 16,
-              justifyContent: 'space-between',
+              gap: 20,
             }}
           >
             {/* Center-aligned Header */}
@@ -1306,7 +1297,7 @@ export default function CoachScreen() {
               <Text style={{ fontSize: 30, fontWeight: '900', color: theme.primary, letterSpacing: -1, textAlign: 'center' }}>
                 Improving.
               </Text>
-              <Text style={{ fontSize: 30, fontWeight: '900', color: theme.accentDark, letterSpacing: -1, textAlign: 'center' }}>
+              <Text style={{ fontSize: 30, fontWeight: '900', color: theme.text, letterSpacing: -1, textAlign: 'center' }}>
                 Match Ready.
               </Text>
             </View>
@@ -1374,13 +1365,6 @@ export default function CoachScreen() {
             </AnimatedGlassCard>
           </View>
         </ScrollView>
-
-        {/* Compact Navigation Rail Indicator (1 2 3 4) */}
-        <CompactNavigationRail
-          activeSection={activeSection}
-          total={4}
-          onSelect={scrollToSection}
-        />
       </View>
     </SafeAreaView>
   );

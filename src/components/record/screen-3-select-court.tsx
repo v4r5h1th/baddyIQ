@@ -86,7 +86,7 @@ export function Screen3SelectCourt() {
     <ScrollView
       bounces={false}
       showsVerticalScrollIndicator={false}
-      style={{ flex: 1, backgroundColor: '#FFFAE8' }}
+      style={{ flex: 1, backgroundColor: '#090D0A' }}
       contentContainerStyle={{
         flexGrow: 1,
         justifyContent: 'space-between',
@@ -110,7 +110,7 @@ export function Screen3SelectCourt() {
             opacity: pressed ? 0.6 : 1,
           })}
         >
-          <Feather name="chevron-left" size={24} color="#000000" />
+          <Feather name="chevron-left" size={24} color="#F2F7F2" />
         </Pressable>
 
         {/* Title and Subtitle */}
@@ -119,7 +119,7 @@ export function Screen3SelectCourt() {
             style={{
               fontSize: 22,
               fontWeight: '800',
-              color: '#000000',
+              color: '#F2F7F2',
               letterSpacing: -0.4,
               textAlign: 'center',
             }}
@@ -129,7 +129,7 @@ export function Screen3SelectCourt() {
           <Text
             style={{
               fontSize: 13,
-              color: '#666666',
+              color: '#A9BCAD',
               fontWeight: '500',
               textAlign: 'center',
             }}
@@ -150,9 +150,9 @@ export function Screen3SelectCourt() {
                   paddingHorizontal: 14,
                   paddingVertical: 6,
                   borderRadius: 16,
-                  backgroundColor: isSelected ? '#FF914D' : '#F0EAD6',
+                  backgroundColor: isSelected ? '#25864D' : '#1A291E',
                   borderWidth: 1,
-                  borderColor: isSelected ? '#FF914D' : '#E0D6C2',
+                  borderColor: isSelected ? '#25864D' : '#304537',
                   opacity: pressed ? 0.8 : 1,
                 })}
               >
@@ -160,7 +160,7 @@ export function Screen3SelectCourt() {
                   style={{
                     fontSize: 12,
                     fontWeight: isSelected ? '700' : '600',
-                    color: isSelected ? '#FFFFFF' : '#444444',
+                    color: isSelected ? '#FFFFFF' : '#C3D0C6',
                   }}
                 >
                   Court {c.courtNumber}
@@ -215,7 +215,7 @@ export function Screen3SelectCourt() {
                     position: 'absolute',
                     top: 14,
                     alignSelf: 'center',
-                    backgroundColor: '#FFFFFF',
+                    backgroundColor: '#1A291E',
                     paddingHorizontal: 16,
                     paddingVertical: 5,
                     borderRadius: 20,
@@ -226,7 +226,7 @@ export function Screen3SelectCourt() {
                     elevation: 3,
                   }}
                 >
-                  <Text style={{ fontSize: 13, fontWeight: '700', color: '#000000' }}>
+                  <Text style={{ fontSize: 13, fontWeight: '700', color: '#F2F7F2' }}>
                     Court {item.courtNumber}
                   </Text>
                 </View>
@@ -244,7 +244,7 @@ export function Screen3SelectCourt() {
               width: 36,
               height: 36,
               borderRadius: 18,
-              backgroundColor: '#FFFFFF',
+              backgroundColor: '#1A291E',
               alignItems: 'center',
               justifyContent: 'center',
               shadowColor: '#000',
@@ -256,7 +256,7 @@ export function Screen3SelectCourt() {
               opacity: pressed ? 0.75 : 1,
             })}
           >
-            <Feather name="chevron-left" size={20} color="#000000" />
+            <Feather name="chevron-left" size={20} color="#F2F7F2" />
           </Pressable>
 
           {/* Right Arrow Button Overlay */}
@@ -269,7 +269,7 @@ export function Screen3SelectCourt() {
               width: 36,
               height: 36,
               borderRadius: 18,
-              backgroundColor: '#FFFFFF',
+              backgroundColor: '#1A291E',
               alignItems: 'center',
               justifyContent: 'center',
               shadowColor: '#000',
@@ -281,7 +281,7 @@ export function Screen3SelectCourt() {
               opacity: pressed ? 0.75 : 1,
             })}
           >
-            <Feather name="chevron-right" size={20} color="#000000" />
+            <Feather name="chevron-right" size={20} color="#F2F7F2" />
           </Pressable>
 
           {/* Pagination Dots */}
@@ -295,7 +295,7 @@ export function Screen3SelectCourt() {
                       width: isActive ? 8 : 6,
                       height: isActive ? 8 : 6,
                       borderRadius: 4,
-                      backgroundColor: isActive ? '#FF914D' : '#D5CDBE',
+                      backgroundColor: isActive ? '#25864D' : '#506A57',
                     }}
                   />
                 </Pressable>
@@ -311,12 +311,12 @@ export function Screen3SelectCourt() {
           onPress={() => nextStep()}
           style={({ pressed }) => ({
             height: 52,
-            backgroundColor: '#FF914D',
+            backgroundColor: '#25864D',
             borderRadius: 26,
             alignItems: 'center',
             justifyContent: 'center',
             opacity: pressed ? 0.9 : 1,
-            shadowColor: '#FF914D',
+            shadowColor: '#25864D',
             shadowOffset: { width: 0, height: 4 },
             shadowOpacity: 0.25,
             shadowRadius: 8,

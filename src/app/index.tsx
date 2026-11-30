@@ -1,4 +1,5 @@
 import { useAuthStore } from '@/store/auth.store';
+import { useAppTheme } from '@/context/theme-context';
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useEffect } from 'react';
@@ -7,6 +8,7 @@ import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
 
 export default function SplashScreenRoute() {
   const { isAuthenticated, hasSeenOnboarding } = useAuthStore();
+  const theme = useAppTheme();
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -23,17 +25,17 @@ export default function SplashScreenRoute() {
   }, [isAuthenticated, hasSeenOnboarding]);
 
   return (
-    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#F5DDFD' }}>
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.background }}>
       <Animated.View
         entering={ZoomIn.duration(500)}
         style={{
           width: 80,
           height: 80,
           borderRadius: 28,
-          backgroundColor: '#6E32CC',
+          backgroundColor: theme.primary,
           alignItems: 'center',
           justifyContent: 'center',
-          shadowColor: '#6E32CC',
+          shadowColor: theme.primary,
           shadowOffset: { width: 0, height: 8 },
           shadowOpacity: 0.3,
           shadowRadius: 16,
@@ -43,8 +45,8 @@ export default function SplashScreenRoute() {
         <Feather name="crosshair" size={40} color="#FFFFFF" />
       </Animated.View>
       <Animated.View entering={FadeIn.delay(200).duration(500)} style={{ marginTop: 20, alignItems: 'center' }}>
-        <Text style={{ fontSize: 32, fontWeight: '800', color: '#0A0841', letterSpacing: -0.5 }}>BaddyIQ</Text>
-        <Text style={{ marginTop: 4, fontSize: 14, color: '#615092', fontWeight: '500' }}>AI-powered badminton coaching</Text>
+        <Text style={{ fontSize: 32, fontWeight: '800', color: theme.text, letterSpacing: -0.5 }}>BaddyIQ</Text>
+        <Text style={{ marginTop: 4, fontSize: 14, color: theme.textSecondary, fontWeight: '500' }}>AI-powered badminton coaching</Text>
       </Animated.View>
     </View>
   );

@@ -87,17 +87,17 @@ export function InteractiveCourtDiagram({
             }}
           >
             {isSelected ? (
-              // Selected Orange Indicator with Outer Glow Ring
+              // Selected indicator with outer glow ring
               <View
                 style={{
                   width: 54,
                   height: 54,
                   borderRadius: 27,
-                  backgroundColor: 'rgba(255, 145, 77, 0.35)',
+                  backgroundColor: 'rgba(37, 134, 77, 0.35)',
                   alignItems: 'center',
                   justifyContent: 'center',
                   borderWidth: 1.5,
-                  borderColor: 'rgba(255, 145, 77, 0.6)',
+                  borderColor: 'rgba(37, 134, 77, 0.6)',
                 }}
               >
                 <View
@@ -105,10 +105,10 @@ export function InteractiveCourtDiagram({
                     width: 32,
                     height: 32,
                     borderRadius: 16,
-                    backgroundColor: '#FF914D',
+                    backgroundColor: '#25864D',
                     borderWidth: 2.5,
                     borderColor: '#FFFFFF',
-                    shadowColor: '#FF914D',
+                    shadowColor: '#25864D',
                     shadowOffset: { width: 0, height: 2 },
                     shadowOpacity: 0.5,
                     shadowRadius: 6,
@@ -152,7 +152,7 @@ export function Screen5SelectSide() {
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: '#FFFAE8' }}
+      style={{ flex: 1, backgroundColor: '#090D0A' }}
       contentContainerStyle={{
         flexGrow: 1,
         justifyContent: 'space-between',
@@ -177,7 +177,7 @@ export function Screen5SelectSide() {
             opacity: pressed ? 0.6 : 1,
           })}
         >
-          <Feather name="chevron-left" size={24} color="#000000" />
+          <Feather name="chevron-left" size={24} color="#F2F7F2" />
         </Pressable>
 
         {/* Title and subtitle */}
@@ -186,7 +186,7 @@ export function Screen5SelectSide() {
             style={{
               fontSize: 22,
               fontWeight: '800',
-              color: '#000000',
+              color: '#F2F7F2',
               letterSpacing: -0.4,
               textAlign: 'center',
             }}
@@ -196,7 +196,7 @@ export function Screen5SelectSide() {
           <Text
             style={{
               fontSize: 13,
-              color: '#666666',
+              color: '#A9BCAD',
               fontWeight: '500',
               textAlign: 'center',
             }}
@@ -220,12 +220,12 @@ export function Screen5SelectSide() {
           onPress={nextStep}
           style={({ pressed }) => ({
             height: 52,
-            backgroundColor: '#FF914D',
+            backgroundColor: '#25864D',
             borderRadius: 26,
             alignItems: 'center',
             justifyContent: 'center',
             opacity: pressed ? 0.9 : 1,
-            shadowColor: '#FF914D',
+            shadowColor: '#25864D',
             shadowOffset: { width: 0, height: 4 },
             shadowOpacity: 0.25,
             shadowRadius: 8,

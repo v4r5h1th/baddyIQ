@@ -68,7 +68,7 @@ export function Screen7Ready() {
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: '#FFFAE8' }}
+      style={{ flex: 1, backgroundColor: '#090D0A' }}
       contentContainerStyle={{
         flexGrow: 1,
         justifyContent: 'space-between',
@@ -93,7 +93,7 @@ export function Screen7Ready() {
             opacity: pressed ? 0.6 : 1,
           })}
         >
-          <Feather name="chevron-left" size={24} color="#000000" />
+          <Feather name="chevron-left" size={24} color="#F2F7F2" />
         </Pressable>
 
         {/* Title and subtitle */}
@@ -102,7 +102,7 @@ export function Screen7Ready() {
             style={{
               fontSize: 22,
               fontWeight: '800',
-              color: '#000000',
+              color: '#F2F7F2',
               letterSpacing: -0.4,
               textAlign: 'center',
             }}
@@ -112,7 +112,7 @@ export function Screen7Ready() {
           <Text
             style={{
               fontSize: 13,
-              color: '#666666',
+              color: '#A9BCAD',
               fontWeight: '500',
               textAlign: 'center',
             }}
@@ -124,11 +124,11 @@ export function Screen7Ready() {
         {/* Summary Card */}
         <View
           style={{
-            backgroundColor: '#F3EFE0',
+            backgroundColor: '#111A13',
             borderRadius: 18,
             padding: 16,
             borderWidth: 1,
-            borderColor: '#E8E1CC',
+            borderColor: '#304537',
             gap: 14,
             marginTop: 6,
           }}
@@ -136,28 +136,28 @@ export function Screen7Ready() {
           {/* Row 1: Court Location */}
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-              <Feather name="map-pin" size={17} color="#000000" />
-              <Text style={{ fontSize: 14, fontWeight: '700', color: '#000000' }}>
+              <Feather name="map-pin" size={17} color="#F2F7F2" />
+              <Text style={{ fontSize: 14, fontWeight: '700', color: '#F2F7F2' }}>
                 {selectedCourt?.name || 'Play Arena'}
               </Text>
             </View>
-            <Text style={{ fontSize: 13, fontWeight: '500', color: '#666666' }}>
+            <Text style={{ fontSize: 13, fontWeight: '500', color: '#A9BCAD' }}>
               Court {selectedCourtNumber}
             </Text>
           </View>
 
           {/* Divider */}
-          <View style={{ height: 1, backgroundColor: '#E2DCD0' }} />
+          <View style={{ height: 1, backgroundColor: '#304537' }} />
 
           {/* Row 2: Player Quadrant */}
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-              <Feather name="user" size={17} color="#000000" />
-              <Text style={{ fontSize: 14, fontWeight: '700', color: '#000000' }}>
+              <Feather name="user" size={17} color="#F2F7F2" />
+              <Text style={{ fontSize: 14, fontWeight: '700', color: '#F2F7F2' }}>
                 You
               </Text>
             </View>
-            <Text style={{ fontSize: 13, fontWeight: '500', color: '#666666' }}>
+            <Text style={{ fontSize: 13, fontWeight: '500', color: '#A9BCAD' }}>
               {formatQuadrantLabel(selectedQuadrant)}
             </Text>
           </View>
@@ -183,7 +183,7 @@ export function Screen7Ready() {
                 width: 160,
                 height: 160,
                 borderRadius: 80,
-                backgroundColor: '#FFF0E0',
+                backgroundColor: '#112418',
               }}
             />
             <View
@@ -192,7 +192,7 @@ export function Screen7Ready() {
                 width: 124,
                 height: 124,
                 borderRadius: 62,
-                backgroundColor: '#FFD9B8',
+                backgroundColor: '#235B36',
               }}
             />
             {/* Core record button */}
@@ -201,10 +201,10 @@ export function Screen7Ready() {
                 width: 86,
                 height: 86,
                 borderRadius: 43,
-                backgroundColor: '#FF914D',
+                backgroundColor: '#25864D',
                 alignItems: 'center',
                 justifyContent: 'center',
-                shadowColor: '#FF914D',
+                shadowColor: '#25864D',
                 shadowOffset: { width: 0, height: 6 },
                 shadowOpacity: 0.4,
                 shadowRadius: 12,
@@ -216,7 +216,7 @@ export function Screen7Ready() {
           </Animated.View>
         </Pressable>
 
-        <Text style={{ fontSize: 13, color: '#666666', fontWeight: '500', textAlign: 'center' }}>
+        <Text style={{ fontSize: 13, color: '#A9BCAD', fontWeight: '500', textAlign: 'center' }}>
           Tap to start recording
         </Text>
       </View>

@@ -37,7 +37,7 @@ export function Screen4FindYourself() {
     <ScrollView
       bounces={false}
       showsVerticalScrollIndicator={false}
-      style={{ flex: 1, backgroundColor: '#FFFAE8' }}
+      style={{ flex: 1, backgroundColor: '#090D0A' }}
       contentContainerStyle={{
         flexGrow: 1,
         justifyContent: 'space-between',
@@ -61,7 +61,7 @@ export function Screen4FindYourself() {
             opacity: pressed ? 0.6 : 1,
           })}
         >
-          <Feather name="chevron-left" size={24} color="#000000" />
+          <Feather name="chevron-left" size={24} color="#F2F7F2" />
         </Pressable>
 
         {/* Title and subtitle */}
@@ -70,7 +70,7 @@ export function Screen4FindYourself() {
             style={{
               fontSize: 22,
               fontWeight: '800',
-              color: '#000000',
+              color: '#F2F7F2',
               letterSpacing: -0.4,
               textAlign: 'center',
             }}
@@ -80,7 +80,7 @@ export function Screen4FindYourself() {
           <Text
             style={{
               fontSize: 13,
-              color: '#666666',
+              color: '#A9BCAD',
               fontWeight: '500',
               textAlign: 'center',
               lineHeight: 18,
@@ -130,12 +130,12 @@ export function Screen4FindYourself() {
               flexDirection: 'row',
               alignItems: 'center',
               gap: 8,
-              backgroundColor: '#F3EFE0',
+              backgroundColor: '#111A13',
               paddingHorizontal: 18,
               paddingVertical: 10,
               borderRadius: 20,
               borderWidth: 1,
-              borderColor: '#E8E1CC',
+              borderColor: '#304537',
               opacity: pressed ? 0.75 : 1,
               shadowColor: '#000',
               shadowOffset: { width: 0, height: 1 },
@@ -144,8 +144,8 @@ export function Screen4FindYourself() {
               elevation: 1,
             })}
           >
-            <Feather name="camera" size={16} color="#000000" />
-            <Text style={{ fontSize: 13, fontWeight: '700', color: '#000000' }}>
+            <Feather name="camera" size={16} color="#F2F7F2" />
+            <Text style={{ fontSize: 13, fontWeight: '700', color: '#F2F7F2' }}>
               Switch Camera
             </Text>
           </Pressable>
@@ -158,12 +158,12 @@ export function Screen4FindYourself() {
           onPress={nextStep}
           style={({ pressed }) => ({
             height: 52,
-            backgroundColor: '#FF914D',
+            backgroundColor: '#25864D',
             borderRadius: 26,
             alignItems: 'center',
             justifyContent: 'center',
             opacity: pressed ? 0.9 : 1,
-            shadowColor: '#FF914D',
+            shadowColor: '#25864D',
             shadowOffset: { width: 0, height: 4 },
             shadowOpacity: 0.25,
             shadowRadius: 8,

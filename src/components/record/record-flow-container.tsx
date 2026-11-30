@@ -36,5 +36,5 @@ export function RecordFlowContainer() {
     }
   };
 
-  return <View style={{ flex: 1, backgroundColor: '#FFFAE8' }}>{renderStep()}</View>;
+  return <View style={{ flex: 1, backgroundColor: '#090D0A' }}>{renderStep()}</View>;
 }

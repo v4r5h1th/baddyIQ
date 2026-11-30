@@ -14,7 +14,7 @@ export function LocationPinIllustration() {
           width: 190,
           height: 190,
           borderRadius: 95,
-          backgroundColor: '#FFF1E0',
+          backgroundColor: '#112418',
           opacity: 0.9,
         }}
       />
@@ -24,7 +24,7 @@ export function LocationPinIllustration() {
           width: 140,
           height: 140,
           borderRadius: 70,
-          backgroundColor: '#FFE6CC',
+          backgroundColor: '#193923',
           opacity: 0.95,
         }}
       />
@@ -34,19 +34,19 @@ export function LocationPinIllustration() {
           width: 95,
           height: 95,
           borderRadius: 47.5,
-          backgroundColor: '#FFD7B3',
+          backgroundColor: '#235B36',
         }}
       />
-      {/* Core solid orange circle with location pin */}
+      {/* Core location pin */}
       <View
         style={{
           width: 58,
           height: 58,
           borderRadius: 29,
-          backgroundColor: '#FF914D',
+          backgroundColor: '#25864D',
           alignItems: 'center',
           justifyContent: 'center',
-          shadowColor: '#FF914D',
+          shadowColor: '#25864D',
           shadowOffset: { width: 0, height: 6 },
           shadowOpacity: 0.35,
           shadowRadius: 10,
@@ -58,7 +58,7 @@ export function LocationPinIllustration() {
             d="M12 2C8.13401 2 5 5.13401 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13401 15.866 2 12 2Z"
             fill="#FFFFFF"
           />
-          <Circle cx={12} cy={9} r={3} fill="#FF914D" />
+          <Circle cx={12} cy={9} r={3} fill="#25864D" />
         </Svg>
       </View>
     </View>
@@ -91,7 +91,7 @@ export function Screen1Location() {
     <ScrollView
       bounces={false}
       showsVerticalScrollIndicator={false}
-      style={{ flex: 1, backgroundColor: '#FFFAE8' }}
+      style={{ flex: 1, backgroundColor: '#090D0A' }}
       contentContainerStyle={{
         flexGrow: 1,
         justifyContent: 'space-between',
@@ -109,7 +109,7 @@ export function Screen1Location() {
             style={{
               fontSize: 24,
               fontWeight: '900',
-              color: '#000000',
+              color: '#F2F7F2',
               letterSpacing: -0.5,
               textAlign: 'center',
             }}
@@ -119,7 +119,7 @@ export function Screen1Location() {
           <Text
             style={{
               fontSize: 14,
-              color: '#555555',
+              color: '#A9BCAD',
               textAlign: 'center',
               lineHeight: 21,
               fontWeight: '500',
@@ -137,12 +137,12 @@ export function Screen1Location() {
           onPress={handleAllow}
           style={({ pressed }) => ({
             height: 52,
-            backgroundColor: '#FF914D',
+            backgroundColor: '#25864D',
             borderRadius: 26,
             alignItems: 'center',
             justifyContent: 'center',
             opacity: pressed ? 0.9 : 1,
-            shadowColor: '#FF914D',
+            shadowColor: '#25864D',
             shadowOffset: { width: 0, height: 4 },
             shadowOpacity: 0.25,
             shadowRadius: 8,
@@ -159,14 +159,14 @@ export function Screen1Location() {
           onPress={handleNotNow}
           style={({ pressed }) => ({
             height: 52,
-            backgroundColor: '#F0EAD6',
+            backgroundColor: '#1A291E',
             borderRadius: 26,
             alignItems: 'center',
             justifyContent: 'center',
             opacity: pressed ? 0.8 : 1,
           })}
         >
-          <Text style={{ fontSize: 15, fontWeight: '600', color: '#333333' }}>
+          <Text style={{ fontSize: 15, fontWeight: '600', color: '#F2F7F2' }}>
             Not Now
           </Text>
         </Pressable>

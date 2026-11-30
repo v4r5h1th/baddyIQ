@@ -47,15 +47,15 @@ export function MatchCard({ match, onToggleFavourite, onShare, onDelete }: Match
         </View>
         <View
           style={{
-            backgroundColor: isWin ? theme.surfaceSecondary : theme.accent,
+            backgroundColor: theme.surfaceSecondary,
             paddingHorizontal: 14,
             paddingVertical: 6,
             borderRadius: 20,
             borderWidth: 1,
-            borderColor: isWin ? theme.primary : theme.accentDark,
+            borderColor: theme.border,
           }}
         >
-          <Text style={{ fontSize: 12, fontWeight: '800', color: isWin ? theme.primary : theme.accentDark, letterSpacing: 0.8 }}>
+          <Text style={{ fontSize: 12, fontWeight: '800', color: isWin ? theme.primary : theme.textSecondary, letterSpacing: 0.8 }}>
             {isWin ? 'WIN' : 'LOSS'}
           </Text>
         </View>
@@ -74,7 +74,7 @@ export function MatchCard({ match, onToggleFavourite, onShare, onDelete }: Match
         }}
       >
         <View>
-          <Text style={{ fontSize: 10, color: theme.textSecondary, marginBottom: 2 }}>Overall Score</Text>
+          <Text style={{ fontSize: 10, color: theme.textSecondary, marginBottom: 2 }}>Score</Text>
           <Text style={{ fontSize: 18, fontWeight: '800', color: theme.text }}>{match.overallScore}</Text>
         </View>
         <View>
@@ -83,9 +83,9 @@ export function MatchCard({ match, onToggleFavourite, onShare, onDelete }: Match
             {formatSigned(match.ratingChange)}
           </Text>
         </View>
-        <View style={{ maxWidth: '45%' }}>
+        <View style={{ width: '48%' }}>
           <Text style={{ fontSize: 10, color: theme.textSecondary, marginBottom: 2 }}>Today&apos;s Focus</Text>
-          <Text numberOfLines={1} style={{ fontSize: 13, fontWeight: '600', color: theme.text }}>
+          <Text numberOfLines={2} style={{ fontSize: 12, fontWeight: '600', color: theme.text }}>
             {match.todaysFocus}
           </Text>
         </View>

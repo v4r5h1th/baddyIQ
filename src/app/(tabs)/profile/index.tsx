@@ -24,7 +24,7 @@ export default function ProfileScreen() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }} edges={['top']}>
-      <ScrollView contentContainerStyle={{ gap: 20, paddingBottom: 100 }}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: 20, paddingBottom: 100 }}>
         {/* Banner */}
         <View style={{ height: 140, width: '100%', backgroundColor: theme.surfaceSecondary }}>
           <Image source={{ uri: user.bannerUrl }} style={{ height: 140, width: '100%' }} />

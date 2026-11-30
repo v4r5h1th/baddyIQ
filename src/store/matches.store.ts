@@ -8,6 +8,7 @@ export type MatchFilter = 'all' | 'wins' | 'losses' | 'favourites' | 'shared';
 interface MatchesState {
   matches: Match[];
   isLoading: boolean;
+  hasLoaded: boolean;
   searchQuery: string;
   filter: MatchFilter;
   sort: MatchSort;
@@ -23,13 +24,14 @@ interface MatchesState {
 export const useMatchesStore = create<MatchesState>((set) => ({
   matches: [],
   isLoading: false,
+  hasLoaded: false,
   searchQuery: '',
   filter: 'all',
   sort: 'newest',
   fetchMatches: async () => {
     set({ isLoading: true });
     const matches = await matchesService.list();
-    set({ matches, isLoading: false });
+    set({ matches, isLoading: false, hasLoaded: true });
   },
   addMatch: (match) => set((state) => ({ matches: [match, ...state.matches] })),
   toggleFavourite: (id) =>
