@@ -18,10 +18,15 @@ export default function ForgotPasswordScreen() {
   async function handleSend() {
     if (!email) return;
     setIsLoading(true);
-    await authService.forgotPassword(email);
-    setIsLoading(false);
-    setSent(true);
-    showToast('Reset link sent to your email', 'success');
+    try {
+      await authService.forgotPassword(email.trim());
+      setSent(true);
+      showToast('Reset link sent to your email', 'success');
+    } catch (e) {
+      showToast(e instanceof Error ? e.message : 'Could not send reset link', 'error');
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (

@@ -19,8 +19,8 @@ export default function ProfileGoalScreen() {
   const { draft, setDraft, resetDraft } = useUserStore();
   const completeProfileSetup = useAuthStore((s) => s.completeProfileSetup);
 
-  function finish() {
-    completeProfileSetup({
+  async function finish() {
+    const ok = await completeProfileSetup({
       name: draft.name || undefined,
       age: draft.age ? parseInt(draft.age, 10) : undefined,
       dominantHand: draft.dominantHand ?? undefined,
@@ -28,6 +28,7 @@ export default function ProfileGoalScreen() {
       avatarUrl: draft.avatarUrl ?? undefined,
       goal: draft.goal ?? undefined,
     });
+    if (!ok) return;
     resetDraft();
     router.replace('/(permissions)/camera');
   }

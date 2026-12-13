@@ -6,11 +6,11 @@ import { Feather } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Image, Pressable, ScrollView, View } from 'react-native';
+import { Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function EditProfileScreen() {
-  const { user, completeProfileSetup } = useAuthStore();
+  const { user, updateProfile, isLoading, error } = useAuthStore();
   const [name, setName] = useState(user?.name ?? '');
   const [age, setAge] = useState(String(user?.age ?? ''));
   const [avatarUrl, setAvatarUrl] = useState(user?.avatarUrl ?? '');
@@ -22,9 +22,9 @@ export default function EditProfileScreen() {
     if (!result.canceled) setAvatarUrl(result.assets[0].uri);
   }
 
-  function save() {
-    completeProfileSetup({ name, age: parseInt(age, 10) || user?.age, avatarUrl });
-    router.back();
+  async function save() {
+    const ok = await updateProfile({ name: name.trim(), age: parseInt(age, 10) || user?.age, avatarUrl });
+    if (ok) router.back();
   }
 
   return (
@@ -41,7 +41,8 @@ export default function EditProfileScreen() {
         </View>
         <Input label="Name" value={name} onChangeText={setName} />
         <Input label="Age" value={age} onChangeText={setAge} keyboardType="number-pad" />
-        <Button label="Save Changes" onPress={save} fullWidth size="lg" />
+        {error ? <Text className="text-sm text-red-400">{error}</Text> : null}
+        <Button label="Save Changes" onPress={save} isLoading={isLoading} fullWidth size="lg" />
       </ScrollView>
     </SafeAreaView>
   );

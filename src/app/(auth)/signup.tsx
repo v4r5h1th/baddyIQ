@@ -14,11 +14,15 @@ export default function SignupScreen() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
-  const { signup, skipToApp, isLoading } = useAuthStore();
+  const { signup, skipToApp, isLoading, error: apiError, clearError } = useAuthStore();
 
   async function handleSignup() {
     if (!name || !email || !password) {
       setError('Please fill in all fields.');
+      return;
+    }
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters.');
       return;
     }
     if (password !== confirmPassword) {
@@ -26,8 +30,13 @@ export default function SignupScreen() {
       return;
     }
     setError('');
-    await signup(name, email, password);
-    router.replace('/(tabs)');
+    clearError();
+    const result = await signup(name, email, password);
+    if (result === 'verify') {
+      router.replace({ pathname: '/(auth)/verify-email', params: { email: email.trim() } });
+    } else if (result === 'authenticated') {
+      router.replace('/(profile-setup)/name');
+    }
   }
 
   function handleSkip() {
@@ -51,7 +60,7 @@ export default function SignupScreen() {
           <Input label="Email" value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" leftIcon="mail" placeholder="you@example.com" />
           <PasswordInput label="Password" value={password} onChangeText={setPassword} placeholder="At least 8 characters" />
           <PasswordInput label="Confirm Password" value={confirmPassword} onChangeText={setConfirmPassword} placeholder="Re-enter password" />
-          {error ? <Text style={{ fontSize: 13, color: '#EF5350' }}>{error}</Text> : null}
+          {error || apiError ? <Text style={{ fontSize: 13, color: '#EF5350' }}>{error || apiError}</Text> : null}
           <Button label="Create Account" onPress={handleSignup} isLoading={isLoading} fullWidth size="lg" />
         </View>
 

@@ -124,8 +124,8 @@ export default function ProfileScreen() {
 
           {/* Log Out */}
           <Pressable
-            onPress={() => {
-              logout();
+            onPress={async () => {
+              await logout();
               router.replace('/(auth)/login');
             }}
             style={{

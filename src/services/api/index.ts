@@ -8,3 +8,4 @@ export * from '@/services/api/mock-client';
 export * from '@/services/api/notifications.service';
 export * from '@/services/api/reports.service';
 export * from '@/services/api/training.service';
+export * from '@/services/api/users.service';

@@ -7,14 +7,18 @@ import { Text, View } from 'react-native';
 import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
 
 export default function SplashScreenRoute() {
-  const { isAuthenticated, hasSeenOnboarding } = useAuthStore();
+  const { isAuthenticated, hasSeenOnboarding, hasCompletedProfileSetup, isHydrated, hydrate } = useAuthStore();
   const theme = useAppTheme();
 
   useEffect(() => {
+    hydrate();
+  }, [hydrate]);
+
+  useEffect(() => {
+    if (!isHydrated) return;
     const timer = setTimeout(() => {
-      // By default or when authenticated, go directly to (tabs)
       if (isAuthenticated) {
-        return router.replace('/(tabs)');
+        return router.replace(hasCompletedProfileSetup ? '/(tabs)' : '/(profile-setup)/name');
       }
       if (!hasSeenOnboarding) {
         return router.replace('/(onboarding)/welcome');
@@ -22,7 +26,7 @@ export default function SplashScreenRoute() {
       return router.replace('/(auth)/login');
     }, 800);
     return () => clearTimeout(timer);
-  }, [isAuthenticated, hasSeenOnboarding]);
+  }, [isHydrated, isAuthenticated, hasSeenOnboarding, hasCompletedProfileSetup]);
 
   return (
     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.background }}>
