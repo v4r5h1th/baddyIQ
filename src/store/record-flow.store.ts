@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import type { Court } from '@/services/api/venues.service';
 
 export type RecordStep = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
@@ -11,6 +12,7 @@ export interface NearbyCourt {
   totalCourts: number;
   selectedCourtIndex: number;
   imageUrl: string;
+  courts?: Court[];
 }
 
 export const MOCK_NEARBY_COURTS: NearbyCourt[] = [
@@ -51,6 +53,7 @@ interface RecordFlowState {
   nearbyCourts: NearbyCourt[];
   selectedCourt: NearbyCourt;
   selectedCourtNumber: number;
+  selectedCourtId: string | null;
   selectedQuadrant: CourtQuadrant;
   trackingPhase: 'detecting' | 'player' | 'finalizing' | 'done';
   recordingStatus: 'idle' | 'recording' | 'paused' | 'stopped';
@@ -83,6 +86,7 @@ export const useRecordFlowStore = create<RecordFlowState>((set, get) => ({
   nearbyCourts: MOCK_NEARBY_COURTS,
   selectedCourt: MOCK_NEARBY_COURTS[0],
   selectedCourtNumber: 2, // Court 2 default as in reference
+  selectedCourtId: null,
   selectedQuadrant: 'back-left', // Back Left default as shown in reference
   trackingPhase: 'detecting',
   recordingStatus: 'idle',
@@ -104,18 +108,25 @@ export const useRecordFlowStore = create<RecordFlowState>((set, get) => ({
   selectCourt: (court) =>
     set({
       selectedCourt: court,
-      selectedCourtNumber: court.selectedCourtIndex + 1,
+      selectedCourtNumber: court.courts?.[0]?.number ?? court.selectedCourtIndex + 1,
+      selectedCourtId: court.courts?.[0]?.id ?? null,
     }),
-  setCourtNumber: (selectedCourtNumber) => set({ selectedCourtNumber }),
+  setCourtNumber: (selectedCourtNumber) =>
+    set((state) => ({
+      selectedCourtNumber,
+      selectedCourtId: state.selectedCourt.courts?.find((court) => court.number === selectedCourtNumber)?.id ?? null,
+    })),
   nextCourtNumber: () => {
     const { selectedCourt, selectedCourtNumber } = get();
-    const next = selectedCourtNumber >= selectedCourt.totalCourts ? 1 : selectedCourtNumber + 1;
-    set({ selectedCourtNumber: next });
+    const numbers = selectedCourt.courts?.map((court) => court.number)
+      ?? Array.from({ length: selectedCourt.totalCourts }, (_, index) => index + 1);
+    if (numbers.length > 0) get().setCourtNumber(numbers[(numbers.indexOf(selectedCourtNumber) + 1) % numbers.length]);
   },
   prevCourtNumber: () => {
     const { selectedCourt, selectedCourtNumber } = get();
-    const prev = selectedCourtNumber <= 1 ? selectedCourt.totalCourts : selectedCourtNumber - 1;
-    set({ selectedCourtNumber: prev });
+    const numbers = selectedCourt.courts?.map((court) => court.number)
+      ?? Array.from({ length: selectedCourt.totalCourts }, (_, index) => index + 1);
+    if (numbers.length > 0) get().setCourtNumber(numbers[(numbers.indexOf(selectedCourtNumber) - 1 + numbers.length) % numbers.length]);
   },
   selectQuadrant: (selectedQuadrant) => set({ selectedQuadrant }),
   setTrackingPhase: (trackingPhase) => set({ trackingPhase }),
@@ -128,6 +139,7 @@ export const useRecordFlowStore = create<RecordFlowState>((set, get) => ({
       cameraFacing: 'back',
       selectedCourt: MOCK_NEARBY_COURTS[0],
       selectedCourtNumber: 2,
+      selectedCourtId: null,
       selectedQuadrant: 'back-left',
       trackingPhase: 'detecting',
       recordingStatus: 'idle',

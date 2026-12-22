@@ -4,6 +4,16 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
 
 ## Get started
 
+The Record tab uses the backend's nearby venue and court endpoints for signed-in
+users. Set `EXPO_PUBLIC_API_URL` to the backend's `/api/v1` URL and grant location
+permission. If no venues have been provisioned, the list is empty. Court
+selection does not start a camera or a recording; those integrations are not
+implemented. Guest mode remains an explicitly labelled demo. In development
+builds, signed-in users can join or leave a state-only test session on the
+court selection screen. Compare session IDs to check that two accounts joined
+the same court, and leave the test session when finished. Test sessions do not
+time out automatically. This panel is not available in production builds.
+
 1. Install dependencies
 
    ```bash

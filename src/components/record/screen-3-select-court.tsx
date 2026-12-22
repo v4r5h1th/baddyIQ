@@ -5,13 +5,15 @@ import {
   Image,
   NativeScrollEvent,
   NativeSyntheticEvent,
-  Pressable,
   ScrollView,
   Text,
   View,
 } from 'react-native';
+import { Pressable } from '@/components/ui/safe-pressable';
 import { Feather } from '@expo/vector-icons';
 import { useRecordFlowStore } from '@/store/record-flow.store';
+import { useAuthStore } from '@/store/auth.store';
+import { SessionTestPanel } from './session-test-panel';
 
 const { width: WINDOW_WIDTH, height: WINDOW_HEIGHT } = Dimensions.get('window');
 const CARD_WIDTH = WINDOW_WIDTH - 48; // Padding 24 on each side
@@ -25,25 +27,34 @@ const COURT_IMAGES = [
 ];
 
 export function Screen3SelectCourt() {
+  const isGuest = useAuthStore((state) => state.isGuest);
+  const userId = useAuthStore((state) => state.user?.id);
   const {
     selectedCourt,
     selectedCourtNumber,
+    selectedCourtId,
     setCourtNumber,
     nextStep,
     prevStep,
   } = useRecordFlowStore();
 
   const flatListRef = useRef<FlatList>(null);
-  const totalCourts = selectedCourt?.totalCourts || 3;
-  const courtName = selectedCourt?.name || 'Play Arena';
-
-  const courtsList = Array.from({ length: totalCourts }).map((_, i) => ({
-    courtNumber: i + 1,
-    image: COURT_IMAGES[i % COURT_IMAGES.length],
-  }));
+  const totalCourts = selectedCourt.totalCourts;
+  const courtName = selectedCourt.name;
+  const courtsList = selectedCourt.courts
+    ? selectedCourt.courts.map((court) => ({
+        courtNumber: court.number,
+        label: court.name || `Court ${court.number}`,
+        image: selectedCourt.imageUrl || null,
+      }))
+    : Array.from({ length: totalCourts }, (_, i) => ({
+        courtNumber: i + 1,
+        label: `Court ${i + 1}`,
+        image: COURT_IMAGES[i % COURT_IMAGES.length],
+      }));
 
   useEffect(() => {
-    const targetIndex = Math.max(0, Math.min(totalCourts - 1, selectedCourtNumber - 1));
+    const targetIndex = Math.max(0, courtsList.findIndex((court) => court.courtNumber === selectedCourtNumber));
     flatListRef.current?.scrollToIndex({
       index: targetIndex,
       animated: true,
@@ -54,11 +65,12 @@ export function Screen3SelectCourt() {
     const offsetX = e.nativeEvent.contentOffset.x;
     const pageIndex = Math.round(offsetX / CARD_WIDTH);
     const validIndex = Math.max(0, Math.min(totalCourts - 1, pageIndex));
-    setCourtNumber(validIndex + 1);
+    setCourtNumber(courtsList[validIndex].courtNumber);
   };
 
   const scrollToCourt = (courtNum: number) => {
-    const validIndex = Math.max(0, Math.min(totalCourts - 1, courtNum - 1));
+    const validIndex = courtsList.findIndex((court) => court.courtNumber === courtNum);
+    if (validIndex < 0) return;
     setCourtNumber(courtNum);
     flatListRef.current?.scrollToIndex({
       index: validIndex,
@@ -67,19 +79,13 @@ export function Screen3SelectCourt() {
   };
 
   const handlePrev = () => {
-    if (selectedCourtNumber > 1) {
-      scrollToCourt(selectedCourtNumber - 1);
-    } else {
-      scrollToCourt(totalCourts);
-    }
+    const index = courtsList.findIndex((court) => court.courtNumber === selectedCourtNumber);
+    scrollToCourt(courtsList[(index - 1 + totalCourts) % totalCourts].courtNumber);
   };
 
   const handleNext = () => {
-    if (selectedCourtNumber < totalCourts) {
-      scrollToCourt(selectedCourtNumber + 1);
-    } else {
-      scrollToCourt(1);
-    }
+    const index = courtsList.findIndex((court) => court.courtNumber === selectedCourtNumber);
+    scrollToCourt(courtsList[(index + 1) % totalCourts].courtNumber);
   };
 
   return (
@@ -134,7 +140,7 @@ export function Screen3SelectCourt() {
               textAlign: 'center',
             }}
           >
-            {totalCourts} courts available
+            {totalCourts} courts listed
           </Text>
         </View>
 
@@ -163,7 +169,7 @@ export function Screen3SelectCourt() {
                     color: isSelected ? '#FFFFFF' : '#C3D0C6',
                   }}
                 >
-                  Court {c.courtNumber}
+                  {c.label}
                 </Text>
               </Pressable>
             );
@@ -203,11 +209,13 @@ export function Screen3SelectCourt() {
                   elevation: 4,
                 }}
               >
-                <Image
-                  source={{ uri: item.image }}
-                  style={{ width: '100%', height: '100%' }}
-                  resizeMode="cover"
-                />
+                {item.image ? (
+                  <Image
+                    source={{ uri: item.image }}
+                    style={{ width: '100%', height: '100%' }}
+                    resizeMode="cover"
+                  />
+                ) : null}
 
                 {/* Top Center "Court X" Badge */}
                 <View
@@ -227,7 +235,7 @@ export function Screen3SelectCourt() {
                   }}
                 >
                   <Text style={{ fontSize: 13, fontWeight: '700', color: '#F2F7F2' }}>
-                    Court {item.courtNumber}
+                    {item.label}
                   </Text>
                 </View>
               </View>
@@ -307,15 +315,21 @@ export function Screen3SelectCourt() {
 
       {/* Primary CTA - Use This Court */}
       <View style={{ marginTop: 20 }}>
+        {!isGuest ? (
+          <Text style={{ color: '#A9BCAD', textAlign: 'center', marginBottom: 12 }}>
+            Camera connection and recording are not available yet.
+          </Text>
+        ) : null}
         <Pressable
           onPress={() => nextStep()}
+          disabled={!isGuest}
           style={({ pressed }) => ({
             height: 52,
             backgroundColor: '#25864D',
             borderRadius: 26,
             alignItems: 'center',
             justifyContent: 'center',
-            opacity: pressed ? 0.9 : 1,
+            opacity: !isGuest ? 0.5 : pressed ? 0.9 : 1,
             shadowColor: '#25864D',
             shadowOffset: { width: 0, height: 4 },
             shadowOpacity: 0.25,
@@ -324,9 +338,12 @@ export function Screen3SelectCourt() {
           })}
         >
           <Text style={{ fontSize: 16, fontWeight: '700', color: '#FFFFFF' }}>
-            Use This Court
+            {isGuest ? 'Use This Court (Demo)' : 'Camera Coming Soon'}
           </Text>
         </Pressable>
+        {__DEV__ && !isGuest && userId && selectedCourtId ? (
+          <SessionTestPanel key={`${userId}:${selectedCourtId}`} courtId={selectedCourtId} />
+        ) : null}
       </View>
     </ScrollView>
   );

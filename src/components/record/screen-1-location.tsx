@@ -1,5 +1,5 @@
-import React from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import * as Location from 'expo-location';
 import { useRecordFlowStore } from '@/store/record-flow.store';
@@ -67,8 +67,10 @@ export function LocationPinIllustration() {
 
 export function Screen1Location() {
   const { nextStep, setLocationPermission } = useRecordFlowStore();
+  const [error, setError] = useState<string | null>(null);
 
   const handleAllow = async () => {
+    setError(null);
     try {
       const { status } = await Location.requestForegroundPermissionsAsync();
       if (status === 'granted') {
@@ -77,7 +79,9 @@ export function Screen1Location() {
         setLocationPermission('denied');
       }
     } catch {
-      setLocationPermission('granted');
+      setLocationPermission('denied');
+      setError('Could not request location permission. Please try again.');
+      return;
     }
     nextStep();
   };
@@ -132,44 +136,47 @@ export function Screen1Location() {
 
       {/* Buttons */}
       <View style={{ gap: 12, width: '100%', marginTop: 24 }}>
+        {error ? <Text style={{ color: '#FF8A80', textAlign: 'center' }}>{error}</Text> : null}
         {/* Primary CTA */}
-        <Pressable
+        <TouchableOpacity
           onPress={handleAllow}
-          style={({ pressed }) => ({
+          accessibilityRole="button"
+          activeOpacity={0.9}
+          style={{
             height: 52,
             backgroundColor: '#25864D',
             borderRadius: 26,
             alignItems: 'center',
             justifyContent: 'center',
-            opacity: pressed ? 0.9 : 1,
             shadowColor: '#25864D',
             shadowOffset: { width: 0, height: 4 },
             shadowOpacity: 0.25,
             shadowRadius: 8,
             elevation: 3,
-          })}
+          }}
         >
           <Text style={{ fontSize: 16, fontWeight: '700', color: '#FFFFFF' }}>
             Allow Location
           </Text>
-        </Pressable>
+        </TouchableOpacity>
 
         {/* Secondary CTA */}
-        <Pressable
+        <TouchableOpacity
           onPress={handleNotNow}
-          style={({ pressed }) => ({
+          accessibilityRole="button"
+          activeOpacity={0.8}
+          style={{
             height: 52,
             backgroundColor: '#1A291E',
             borderRadius: 26,
             alignItems: 'center',
             justifyContent: 'center',
-            opacity: pressed ? 0.8 : 1,
-          })}
+          }}
         >
           <Text style={{ fontSize: 15, fontWeight: '600', color: '#F2F7F2' }}>
             Not Now
           </Text>
-        </Pressable>
+        </TouchableOpacity>
       </View>
     </ScrollView>
   );
